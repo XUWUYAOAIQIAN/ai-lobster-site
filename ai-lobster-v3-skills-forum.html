@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI龙虾社区 - Skills工作流分享、论坛讨论、AI工具交流平台。发现自动化工作流，学习AI技能，与5000+ AI爱好者一起成长。">
+<meta name="keywords" content="AI,Skill,工作流,ChatGPT,自动化,Prompt,AI工具,龙虾社区">
+<meta name="author" content="AI龙虾社区">
+<meta property="og:title" content="AI龙虾社区 - Skills工作流 + 论坛">
+<meta property="og:description" content="发现自动化工作流，学习AI技能，与5000+ AI爱好者一起成长">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ai-lobster.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦞</text></svg>">
+<title>AI龙虾社区 - Skill 工作流 + 论坛</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;background:#F5F5F7;color:#1A1A2E;min-height:100vh;overflow-x:hidden}
+
+/* 炫酷加载动画 */
+.loader{position:fixed;inset:0;background:linear-gradient(135deg,#1A1A2E 0%,#2D1B4E 50%,#1A1A2E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s,visibility .6s}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-lobster{font-size:80px;animation:bounce 1s ease-in-out infinite}
+.loader-text{font-size:24px;font-weight:800;background:linear-gradient(90deg,#E8440A,#F5A623,#7B2FBE,#E8440A);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradient 2s linear infinite;margin-top:20px}
+.loader-dots{display:flex;gap:8px;margin-top:24px}
+.loader-dot{width:12px;height:12px;border-radius:50%;background:#E8440A;animation:dotPulse 1.4s ease-in-out infinite}
+.loader-dot:nth-child(2){animation-delay:.2s;background:#F5A623}
+.loader-dot:nth-child(3){animation-delay:.4s;background:#7B2FBE}
+.loader-progress{width:200px;height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:30px;overflow:hidden}
+.loader-progress-bar{height:100%;background:linear-gradient(90deg,#E8440A,#F5A623);width:0%;animation:progress 1.5s ease-out forwards}
+.loader-wave{position:absolute;bottom:0;left:0;right:0;height:100px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100'%3E%3Cpath fill='%23E8440A' fill-opacity='0.1' d='M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;animation:wave 3s linear infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(10deg)}}
+@keyframes gradient{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+@keyframes progress{0%{width:0%}100%{width:100%}}
+@keyframes wave{0%{background-position-x:0}100%{background-position-x:1440px}}
+
+/* 页面进入动画 */
+.page-enter{animation:pageEnter .6s ease-out}
+@keyframes pageEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.n{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:0 20px}
+.ni{max-width:1400px;margin:0 auto;display:flex;align-items:center;height:60px;gap:12px}
+.lo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.li{font-size:28px}
+.lt{font-size:18px;font-weight:800;color:#E8440A}
+.ls{font-size:10px;color:#6B7280;letter-spacing:2px;text-transform:uppercase}
+.nl{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nb{padding:8px 16px;border-radius:20px;border:none;background:transparent;color:#6B7280;font-size:14px;cursor:pointer;font-weight:500}
+.nb:hover{background:#F3F4F6}
+.nb.ac{color:#E8440A;background:#FFF7ED}
+.nb.pr{background:#E8440A;color:#fff}
+.ml{max-width:1400px;margin:0 auto;padding:24px 20px}
+.ml2{display:grid;grid-template-columns:1fr 320px;gap:24px}
+@media(max-width:1100px){.ml2{grid-template-columns:1fr}}
+.tg{padding:4px 12px;border-radius:12px;font-size:12px;background:#FFF7ED;color:#E8440A;font-weight:500}
+.tg.b{background:#F0F9FF;color:#0284C7}
+.fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.ftt{font-size:24px;font-weight:800}
+.bt2{padding:10px 20px;border-radius:10px;border:none;background:#E8440A;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.bt2.outline{background:#fff;border:1px solid #E5E7EB;color:#6B7280}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.flt-btn{padding:8px 16px;border-radius:20px;border:1px solid #E5E7EB;background:#fff;color:#6B7280;font-size:13px;cursor:pointer}
+.flt-btn:hover,.flt-btn.active{background:#E8440A;color:#fff;border-color:#E8440A}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.sk-card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:20px;transition:all .2s}
+.sk-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.sk-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sk-icon{font-size:32px}
+.sk-title{font-size:16px;font-weight:700;flex:1}
+.sk-badge{font-size:10px;padding:3px 8px;border-radius:10px;background:#7B2FBE;color:#fff}
+.sk-desc{font-size:13px;color:#6B7280;line-height:1.6;margin-bottom:14px}
+.sk-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sk-footer{display:flex;justify-content:space-between;align-items:center}
+.sk-stat{font-size:12px;color:#6B7280}
+.sk-run{font-size:12px;padding:6px 14px;border-radius:15px;background:#7B2FBE;color:#fff;cursor:pointer;border:none}
+.sk-run:hover{background:#6B21A3}
+/* 空状态 */
+.empty{text-align:center;padding:60px 20px;color:#6B7280}
+.empty-ico{font-size:48px;margin-bottom:12px}
+.empty-txt{font-size:15px;margin-bottom:16px}
+/* 移动端菜单 */
+.mm{display:none;background:none;border:none;color:#1A1A2E;font-size:24px;cursor:pointer;padding:8px}
+@media(max-width:1100px){.mm{display:block}.ns{display:none}.nl{display:none}.nl.show{display:flex;position:absolute;top:60px;left:0;right:0;background:#fff;flex-direction:column;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.1);gap:8px}.nl.show .nb{width:100%;text-align:left}}
+.sb{display:flex;flex-direction:column;gap:16px}
+.sc{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:16px}
+.st{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#6B7280;margin-bottom:12px}
+.ti{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid #E5E7EB;cursor:pointer}
+.tr{font-size:18px;font-weight:800;color:#D1D5DB;min-width:24px}
+.tr.h{color:#E8440A}
+.tt{font-size:14px;font-weight:600;line-height:1.4}
+.tc2{font-size:12px;color:#6B7280}
+.ri{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;cursor:pointer}
+.ra{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#E8440A,#F5A623);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff}
+.rn{font-size:14px;font-weight:600}
+.rr{font-size:12px;color:#6B7280}
+.fm-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.fm-post{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:20px;margin-bottom:16px}
+.fm-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.fm-ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#E8440A,#7B2FBE);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.fm-user{flex:1}
+.fm-name{font-size:14px;font-weight:600}
+.fm-meta{font-size:12px;color:#6B7280}
+.fm-title{font-size:17px;font-weight:700;margin-bottom:8px;cursor:pointer}
+.fm-title:hover{color:#E8440A}
+.fm-content{font-size:14px;color:#4B5563;line-height:1.7;margin-bottom:12px}
+.fm-actions{display:flex;gap:16px}
+.fm-action{font-size:13px;color:#6B7280;cursor:pointer;background:none;border:none}
+.fm-action:hover{color:#E8440A}
+.fm-reply{background:#F9FAFB;border-radius:8px;padding:12px;margin-top:12px}
+.fm-reply-h{font-size:12px;font-weight:600;color:#6B7280;margin-bottom:8px}
+.fm-reply-item{font-size:13px;padding:8px 0;border-bottom:1px solid #E5E7EB}
+.pp-card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:20px;margin-bottom:16px}
+.pp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.pp-title{font-size:15px;font-weight:700}
+.pp-copy{font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid #E5E7EB;background:#fff;color:#6B7280;cursor:pointer}
+.pp-content{background:#F9FAFB;border-radius:8px;padding:14px;font-size:13px;line-height:1.7;color:#374151;font-family:monospace;margin-bottom:12px;white-space:pre-wrap}
+.pp-result{background:#F0FDF4;border-radius:8px;padding:14px;font-size:13px;line-height:1.7;color:#166534;margin-bottom:12px}
+.cr-path{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:24px;margin-bottom:16px;display:flex;align-items:center;gap:20px}
+.cr-icon{font-size:48px}
+.cr-info{flex:1}
+.cr-title{font-size:18px;font-weight:700;margin-bottom:6px}
+.cr-desc{font-size:14px;color:#6B7280;margin-bottom:12px}
+.cr-progress{display:flex;align-items:center;gap:12px}
+.cr-bar{flex:1;height:10px;background:#E5E7EB;border-radius:5px;overflow:hidden}
+.cr-fill{height:100%;background:linear-gradient(90deg,#E8440A,#F5A623);border-radius:5px}
+.cr-pct{font-size:14px;font-weight:700;color:#E8440A;min-width:40px}
+.cr-btn{padding:10px 20px;border-radius:10px;background:#E8440A;color:#fff;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.cr-challenge{background:linear-gradient(135deg,#7B2FBE,#E8440A);border-radius:12px;padding:24px;color:#fff;margin-bottom:20px}
+.cr-ch-t{font-size:20px;font-weight:800;margin-bottom:8px}
+.cr-ch-d{font-size:14px;opacity:.9;margin-bottom:16px}
+.cr-ch-btn{padding:10px 20px;border-radius:10px;background:#fff;color:#7B2FBE;font-size:14px;font-weight:700;cursor:pointer;border:none}
+.pf-header{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:24px;margin-bottom:20px;display:flex;align-items:center;gap:20px}
+.pf-ava{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#E8440A,#7B2FBE);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:#fff;border:4px solid #E8440A}
+.pf-info{flex:1}
+.pf-name{font-size:22px;font-weight:800;margin-bottom:4px}
+.pf-bio{font-size:14px;color:#6B7280;margin-bottom:12px}
+.pf-stats{display:flex;gap:24px}
+.pf-stat{text-align:center}
+.pf-stat-num{font-size:20px;font-weight:800;color:#E8440A}
+.pf-stat-label{font-size:12px;color:#6B7280}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.pf-card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:16px}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.m{background:#fff;border-radius:16px;padding:28px;width:100%;max-width:500px;position:relative}
+.mc{position:absolute;top:16px;right:16px;background:none;border:none;color:#6B7280;font-size:22px;cursor:pointer}
+.mh{font-size:20px;font-weight:800;margin-bottom:16px}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:13px;font-weight:600;color:#6B7280;margin-bottom:6px}
+.fi{width:100%;padding:10px 14px;border-radius:10px;border:1px solid #E5E7EB;font-size:14px}
+.ft{width:100%;padding:10px 14px;border-radius:10px;border:1px solid #E5E7EB;font-size:14px;min-height:100px;resize:vertical}
+.bt{padding:8px 20px;border-radius:25px;border:none;font-size:14px;font-weight:600;cursor:pointer}
+.bp{background:#E8440A;color:#fff}
+.bb{width:100%}
+.at{display:flex;margin-bottom:20px;background:#F3F4F6;border-radius:10px;padding:4px}
+.an{flex:1;padding:8px;text-align:center;border-radius:8px;border:none;background:transparent;color:#6B7280;font-size:14px;font-weight:600;cursor:pointer}
+.an.ac2{background:#E8440A;color:#fff}
+.tc{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.to{padding:12px 20px;border-radius:10px;background:#fff;border:1px solid #E5E7EB;color:#1A1A2E;font-size:14px;animation:si .3s ease}
+@keyframes si{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* 通知中心 */
+.noti-btn{position:relative;padding:8px 12px;background:none;border:none;font-size:20px;cursor:pointer}
+.noti-badge{position:absolute;top:2px;right:2px;width:8px;height:8px;background:#E8440A;border-radius:50%}
+.noti-panel{position:fixed;top:60px;right:20px;width:360px;max-height:500px;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.15);z-index:400;overflow:hidden;display:none}
+.noti-panel.show{display:block}
+.noti-header{padding:16px;border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center}
+.noti-title{font-weight:700;font-size:16px}
+.noti-clear{font-size:13px;color:#6B7280;cursor:pointer}
+.noti-clear:hover{color:#E8440A}
+.noti-list{max-height:400px;overflow-y:auto}
+.noti-item{padding:12px 16px;border-bottom:1px solid #F3F4F6;cursor:pointer;transition:background .2s}
+.noti-item:hover{background:#F9FAFB}
+.noti-item.unread{background:#FFF7ED}
+.noti-text{font-size:14px;line-height:1.5}
+.noti-time{font-size:12px;color:#6B7280;margin-top:4px}
+.noti-empty{text-align:center;padding:40px 20px;color:#6B7280}
+.noti-empty-ico{font-size:48px;margin-bottom:12px}
+
+/* 首页统计 */
+.stats-bar{background:linear-gradient(135deg,#E8440A,#7B2FBE);border-radius:12px;padding:20px;margin-bottom:24px;color:#fff;display:flex;justify-content:space-around;text-align:center}
+.stats-item{flex:1}
+.stats-num{font-size:28px;font-weight:800}
+.stats-label{font-size:12px;opacity:.9;margin-top:4px}
+
+/* 回到顶部 */
+.back-to-top{position:fixed;bottom:80px;right:24px;width:48px;height:48px;border-radius:50%;background:#E8440A;color:#fff;border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(232,68,10,.3);opacity:0;visibility:hidden;transition:all .3s;z-index:250}
+.back-to-top.show{opacity:1;visibility:visible}
+.back-to-top:hover{background:#C73A08;transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<!-- 炫酷加载动画 -->
+<div class="loader" id="loader">
+  <div class="loader-lobster">🦞</div>
+  <div class="loader-text">AI龙虾社区</div>
+  <div class="loader-dots">
+    <div class="loader-dot"></div>
+    <div class="loader-dot"></div>
+    <div class="loader-dot"></div>
+  </div>
+  <div class="loader-progress">
+    <div class="loader-progress-bar"></div>
+  </div>
+  <div class="loader-wave"></div>
+</div>
+
+<!-- 主内容 -->
+<div id="main-content" style="opacity:0">
+<nav class="n">
+  <div class="ni">
+    <div class="lo" onclick="goHome()">
+      <span class="li">🦞</span>
+      <div><div class="lt">AI龙虾社区</div><div class="ls">Lobster AI</div></div>
+    </div>
+    <input type="text" id="search-input" class="ns" placeholder="搜索 Skill 或帖子..." style="padding:8px 16px;border-radius:20px;border:1px solid #E5E7EB;width:200px;font-size:13px;outline:none" onkeypress="if(event.key==='Enter')searchContent(this.value)">
+    <!-- 通知按钮 -->
+    <button class="noti-btn" onclick="toggleNotiPanel()" style="background:none;border:none;font-size:20px;cursor:pointer;margin-left:auto">🔔<span class="noti-badge" id="noti-badge" style="display:none"></span></button>
+    <!-- 移动端搜索按钮 -->
+    <button class="mm" onclick="toggleMobileSearch()" style="background:none;border:none;font-size:20px;cursor:pointer">🔍</button>
+    <button class="mm" onclick="toggleMobileMenu()">☰</button>
+    <div class="nl" id="nav-links">
+      <button class="nb" id="nav-skills" onclick="setPage('skills');closeMobileMenu()">⚡ Skills</button>
+      <button class="nb" id="nav-forum" onclick="setPage('forum');closeMobileMenu()">💬 论坛</button>
+      <button class="nb" id="nav-prompt" onclick="setPage('prompt');closeMobileMenu()">💡 Prompt</button>
+      <button class="nb" id="nav-learn" onclick="setPage('learn');closeMobileMenu()">📚 学院</button>
+      <button class="nb" id="nav-profile" onclick="setPage('profile');closeMobileMenu()">👤 工作台</button>
+      <button class="nb pr" id="btn-login" onclick="handleLoginClick();closeMobileMenu()">登录</button>
+    </div>
+  </div>
+  <!-- 移动端搜索框 -->
+  <div id="mobile-search" style="display:none;padding:12px 20px;background:#fff;border-top:1px solid #E5E7EB">
+    <input type="text" id="mobile-search-input" placeholder="搜索 Skill 或帖子..." style="width:100%;padding:10px 16px;border-radius:20px;border:1px solid #E5E7EB;font-size:14px;outline:none" onkeypress="if(event.key==='Enter'){searchContent(this.value);toggleMobileSearch()}">
+  </div>
+</nav>
+
+<div class="ml">
+  <div id="content"></div>
+</div>
+
+<!-- 通知面板 -->
+<div class="noti-panel" id="noti-panel">
+  <div class="noti-header">
+    <span class="noti-title">🔔 通知中心</span>
+    <span class="noti-clear" onclick="clearAllNoti()">全部已读</span>
+  </div>
+  <div class="noti-list" id="noti-list">
+    <div class="noti-empty">
+      <div class="noti-empty-ico">📭</div>
+      <div>暂无通知</div>
+    </div>
+  </div>
+</div>
+
+<!-- 用户主页弹窗 -->
+<div id="user-profile-modal" class="mo" style="display:none" onclick="closeUserProfileModal(event)">
+  <div class="m" style="max-width:600px" onclick="event.stopPropagation()">
+    <button class="mc" onclick="closeUserProfileModal()">✕</button>
+    <div id="user-profile-content"></div>
+  </div>
+</div>
+
+<!-- 帖子详情弹窗 -->
+<div id="post-detail-modal" class="mo" style="display:none" onclick="closePostDetailModal(event)">
+  <div class="m" style="max-width:700px" onclick="event.stopPropagation()">
+    <button class="mc" onclick="closePostDetailModal()">✕</button>
+    <div id="post-detail-content"></div>
+    <div style="margin-top:20px;border-top:1px solid #E5E7EB;padding-top:16px">
+      <div style="font-weight:700;margin-bottom:12px">💬 发表回复</div>
+      <textarea id="reply-input" class="ft" placeholder="写下你的回复..." style="width:100%;min-height:80px"></textarea>
+      <button class="bt bp" style="margin-top:8px" onclick="submitReply()">回复</button>
+    </div>
+  </div>
+</div>
+
+<!-- Skill 详情弹窗 -->
+<div id="skill-detail-modal" class="mo" style="display:none" onclick="closeSkillDetailModal(event)">
+  <div class="m" style="max-width:600px" onclick="event.stopPropagation()">
+    <button class="mc" onclick="closeSkillDetailModal()">✕</button>
+    <div id="skill-detail-content"></div>
+  </div>
+</div>
+
+<div id="auth-modal" class="mo" style="display:none" onclick="closeAuthModal(event)">
+  <div class="m" onclick="event.stopPropagation()">
+    <button class="mc" onclick="closeAuthModal()">✕</button>
+    <div class="mh">欢迎加入</div>
+    <div class="at"><button class="an ac2" id="login-tab" onclick="switchAuthTab('login')">登录</button><button class="an" id="register-tab" onclick="switchAuthTab('register')">注册</button></div>
+    <div class="fg"><label class="fl">邮箱</label><input class="fi" id="auth-email" placeholder="demo@lobster.ai"></div>
+    <div class="fg"><label class="fl">密码</label><input class="fi" type="password" id="auth-password" placeholder="demo123"></div>
+    <div class="fg" id="confirm-password-field" style="display:none"><label class="fl">确认密码</label><input class="fi" type="password" id="auth-confirm-password" placeholder="再次输入密码"></div>
+    <button class="bt bp bb" id="auth-submit" onclick="handleAuth()">登录</button>
+  </div>
+</div>
+
+<div id="post-modal" class="mo" style="display:none" onclick="closePostModal(event)">
+  <div class="m" onclick="event.stopPropagation()">
+    <button class="mc" onclick="closePostModal()">✕</button>
+    <div class="mh">发布新话题</div>
+    <div class="fg"><label class="fl">标题</label><input class="fi" id="post-title" placeholder="标题..."></div>
+    <div class="fg"><label class="fl">内容</label><textarea class="ft" id="post-content" placeholder="内容..."></textarea></div>
+    <button class="bt bp bb" onclick="submitPost()">发布</button>
+  </div>
+</div>
+
+<div id="toast-container" class="tc"></div>
+
+<!-- 回到顶部 -->
+<button class="back-to-top" id="back-to-top" onclick="scrollToTop()">↑</button>
+
+<script>
+var currentPage = 'skills';
+var currentUser = null;
+var skillFilter = '全部';
+var forumFilter = '全部';
+var userFavorites = JSON.parse(localStorage.getItem('lobster_favorites') || '{"skills":[],"posts":[]}');
+var userFollowing = JSON.parse(localStorage.getItem('lobster_following') || '[]');
+var notifications = JSON.parse(localStorage.getItem('lobster_notifications') || '[]');
+var unreadCount = notifications.filter(function(n){return !n.read}).length;
+
+var users = [
+  {id:'u1',username:'龙虾船长',email:'demo@lobster.ai',password:'demo123',bio:'AI爱好者',avatar:'🦞',followers:248,level:8},
+  {id:'u2',username:'AI小虾米',email:'xia@lobster.ai',password:'123456',bio:'全栈工程师',avatar:'🦐',followers:156,level:5},
+  {id:'u3',username:'深海研究员',email:'research@lobster.ai',password:'123456',bio:'终身学习者',avatar:'🦀',followers:312,level:12}
+];
+
+var skills = [
+  {id:'s1',name:'自动记账',icon:'💰',category:'生活',desc:'拍照识别发票 → 自动提取金额/日期 → 同步到记账表格。每月生成消费报表。',tags:['OCR','记账'],author:'u2',uses:567,rating:4.8},
+  {id:'s2',name:'新闻推送',icon:'📰',category:'效率',desc:'自动抓取行业新闻 → AI摘要 → 推送到微信/邮箱。',tags:['新闻','推送'],author:'u1',uses:234,rating:4.6},
+  {id:'s3',name:'点瑞幸',icon:'☕',category:'生活',desc:'语音输入咖啡需求 → 自动打开瑞幸小程序点单。',tags:['语音','外卖'],author:'u1',uses:890,rating:4.9},
+  {id:'s4',name:'代码审查',icon:'🔍',category:'开发',desc:'GitHub PR → AI审查代码 → 输出优化建议 → 自动回复。',tags:['GitHub','CodeReview'],author:'u2',uses:456,rating:4.7},
+  {id:'s5',name:'小红书生成',icon:'📕',category:'内容',desc:'输入产品卖点 → AI生成标题+正文+标签 → 一键复制。',tags:['小红书','AI写作'],author:'u1',uses:678,rating:4.5},
+  {id:'s6',name:'会议纪要',icon:'📝',category:'效率',desc:'录音转文字 → AI提取要点 → 生成待办 → 同步日历。',tags:['会议','记录'],author:'u3',uses:345,rating:4.6}
+];
+
+var posts = [
+  {id:'p1',userId:'u1',title:'分享一个做「自动记账」工作流的完整思路',content:'最近做了一个自动记账的 Skill，全程无需手动输入真的太爽了！\n\n核心思路：\n1. 用 OCR 识别发票\n2. 正则提取金额、日期、商家\n3. 写入 Notion/Excel',category:'技能中心',tags:['OCR','自动化','记账'],likes:89,replies:23,createdAt:'2小时前'},
+  {id:'p2',userId:'u3',title:'Prompt 工程真的能提升 AI 输出质量',content:'❌ 错误：「帮我写篇文章」\n✅ 正确：「用轻松风格，面向职场新人，写800字关于拒绝加班的文章」\n\n核心要点：角色+受众+格式+约束',category:'龙宫宝库',tags:['Prompt','技巧','写作'],likes:156,replies:45,createdAt:'5小时前'},
+  {id:'p3',userId:'u2',title:'Cursor vs Copilot vs Windsurf：AI 编程工具横评',content:'**Cursor**：Agent模式太强，复杂任务首选\n**Copilot**：集成度好\n**Windsurf**：新秀，潜力很大\n\n结论：复杂项目用 Cursor',category:'工具矩阵',tags:['Cursor','AI工具','编程'],likes:234,replies:67,createdAt:'昨天'},
+  {id:'p4',userId:'u3',title:'从 0 到 1 构建 AI 应用的完整学习路径',content:'**第一阶段**：Python + 基础算法\n**第二阶段**：机器学习基础\n**第三阶段**：深度学习 + PyTorch\n**第四阶段**：LLM 专项（Prompt、RAG、Agent）',category:'虾兵训练营',tags:['学习路径','AI入门','教程'],likes:312,replies:89,createdAt:'2天前'},
+  {id:'p5',userId:'u1',title:'我的 Skill 终于进化到 v3.0 了！',content:'从最初的一个简单脚本到现在能自动处理多步骤任务，这就是「蜕壳」的快感！\n\nv3.0 新增：\n- 支持多平台联动\n- 智能错误恢复\n- 自定义变量',category:'蜕壳时刻',tags:['Skill','迭代','分享'],likes:45,replies:12,createdAt:'昨天'},
+  {id:'p6',userId:'u2',title:'求问：微信文章怎么一键保存到 Notion？',content:'如题，看到好文章想保存到 Notion，但手动复制太麻烦。\n\n需求：自动提取标题+正文 保存到指定数据库\n\n求大神指点！',category:'虾塘问答',likes:23,replies:8,createdAt:'3小时前'},
+  {id:'p7',userId:'u3',title:'红黑榜｜这 5 款 AI 写作工具我全踩雷了',content:'买了 5 款所谓"AI 写作神器"，实际体验极差...\n\n🔴 黑榜：XXX、YYY\n🟢 红榜：ZZZ、AAA',category:'虾钳评测',likes:89,replies:34,createdAt:'昨天'},
+  {id:'p8',userId:'u1',title:'我用 AI 做了一周的自动化任务，爽到了',content:'每天 8 点自动推送新闻、下午 3 点自动提醒喝水、晚上自动整理阅读清单...\n\n这就是工作流的魅力！',category:'工作流',likes:67,replies:21,createdAt:'今天'}
+];
+
+var prompts = [
+  {id:'pp1',title:'文章写作模板',content:'请用[风格]的风格，面向[目标读者]，写一篇关于[主题]的[字数]字文章。\n\n核心观点：[列出核心观点]',result:'📝 一篇结构完整的文章...',tags:['写作']},
+  {id:'pp2',title:'代码审查 Prompt',content:'请审查以下代码：\n\n[代码]\n\n分析：1. Bug风险 2. 性能优化 3. 代码规范 4. 架构建议',result:'🔍 详细审查报告...',tags:['编程']},
+  {id:'pp3',title:'数据分析师',content:'请分析以下数据集：[数据]\n\n提供：1. 关键指标 2. 趋势分析 3. 异常发现 4. 业务建议',result:'📊 数据分析报告...',tags:['分析']},
+  {id:'pp4',title:'英语口语陪练',content:'请：1. 随机话题 2. 英语提问 3. 给出反馈 4. 纠正语法',result:'🗣️ 互动练习...',tags:['学习']}
+];
+
+var courses = [
+  {id:'c1',title:'Python 基础',icon:'🐍',desc:'从零开始学习 Python',progress:75},
+  {id:'c2',title:'LLM 应用开发',icon:'🤖',desc:'Prompt、RAG、Agent',progress:45},
+  {id:'c3',title:'AI 工具实战',icon:'🛠️',desc:'ChatGPT、Midjourney、Cursor',progress:60},
+  {id:'c4',title:'AI 项目实战',icon:'🚀',desc:'从 0 到 1 完成项目',progress:30}
+];
+
+function setPage(page){currentPage = page;renderPage()}
+function goHome(){setPage('skills')}
+
+function renderPage(){
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('ac')});
+  var navBtn = document.getElementById('nav-'+currentPage);
+  if(navBtn)navBtn.classList.add('ac');
+  var content = document.getElementById('content');
+  content.style.opacity = '0';
+  content.style.transform = 'translateY(20px)';
+  
+  if(currentPage === 'skills')content.innerHTML = renderSkills();
+  else if(currentPage === 'forum')content.innerHTML = renderForum();
+  else if(currentPage === 'prompt')content.innerHTML = renderPrompt();
+  else if(currentPage === 'learn')content.innerHTML = renderLearn();
+  else if(currentPage === 'profile')content.innerHTML = renderProfile();
+  
+  // 添加淡入动画
+  setTimeout(function(){
+    content.style.transition = 'opacity .4s ease, transform .4s ease';
+    content.style.opacity = '1';
+    content.style.transform = 'translateY(0)';
+  }, 50);
+}
+
+function renderSkills(){
+  var filtered = skillFilter === '全部' ? skills : skills.filter(function(s){return s.category===skillFilter});
+  var categories = ['全部','效率','生活','开发','内容'];
+  var html = renderStatsBar();
+  html += '<div class="fh"><div class="ftt">⚡ Skills 工作流</div><button class="bt2" onclick="showToast(\'Skill 市场接入中...\')">+ 创建 Skill</button></div>';
+  html += '<p style="color:#6B7280;margin-bottom:20px">每个 Skill 都是可执行的工作流，安装后在 QClaw 中直接使用</p>';
+  html += '<div class="flt">';
+  categories.forEach(function(cat){html += '<button class="flt-btn '+(skillFilter===cat?'active':'')+'" onclick="setSkillFilter(\''+cat+'\')">'+cat+'</button>'});
+  html += '</div>';
+  html += '<div class="ml2"><div class="sk-grid">';
+  if(filtered.length === 0){
+    html += renderEmptyState('skill');
+  } else {
+    filtered.forEach(function(sk){
+      var author = users.find(function(u){return u.id===sk.author});
+      var fav = isFavorite('skills', sk.id);
+      html += '<div class="sk-card" onclick="openSkillDetail(\''+sk.id+'\')" style="cursor:pointer"><div class="sk-header"><span class="sk-icon">'+sk.icon+'</span><span class="sk-title">'+sk.name+'</span><span class="sk-badge">Skill</span></div><div class="sk-desc">'+sk.desc+'</div><div class="sk-tags">'+sk.tags.map(function(t){return '<span class="tg">'+t+'</span>'}).join('')+'</div><div class="sk-footer" onclick="event.stopPropagation()"><span class="sk-stat">⭐ '+sk.rating+' | '+sk.uses+' 次</span><div style="display:flex;gap:8px"><button class="sk-run" style="background:#fff;color:#E8440A;border:1px solid #E8440A;font-size:12px;padding:4px 10px" onclick="toggleFavorite(\'skills\', \''+sk.id+'\')">'+(fav?'❤️':'🤍')+'</button><button class="sk-run" onclick="installSkill(\''+sk.id+'\')">▶ 安装</button></div></div></div>'
+    });
+  }
+  html += '</div><div class="sb">';
+  html += '<div class="sc"><div class="st">🔥 热门 Skills</div><div class="ti"><span class="tr h">1</span><div><div class="tt">自动记账</div><div class="tc2">567 次</div></div></div><div class="ti"><span class="tr h">2</span><div><div class="tt">点瑞幸</div><div class="tc2">890 次</div></div></div><div class="ti"><span class="tr">3</span><div><div class="tt">小红书生成</div><div class="tc2">678 次</div></div></div></div>';
+  html += '<div class="sc"><div class="st">🌊 在线成员</div><div class="ri"><div class="ra">🦞</div><div><div class="rn">龙虾船长</div><div class="rr">在线</div></div></div><div class="ri"><div class="ra">🦐</div><div><div class="rn">AI小虾米</div><div class="rr">在线</div></div></div></div>';
+  html += '</div></div>';
+  return html;
+}
+function setSkillFilter(cat){skillFilter = cat;renderPage()}
+
+function renderForum(){
+  var filtered = forumFilter === '全部' ? posts : posts.filter(function(p){return p.category===forumFilter});
+  var categories = ['全部','技能中心','龙宫宝库','工具矩阵','虾兵训练营','蜕壳时刻','虾塘问答','虾钳评测','工作流'];
+  
+  var html = '<div class="fh"><div class="ftt">💬 龙虾论坛</div><button class="bt2" onclick="openPostModal()">+ 发布话题</button></div>';
+  html += '<p style="color:#6B7280;margin-bottom:20px">这里是龙虾社区成员自由发言的地方</p>';
+  
+  // 板块筛选
+  html += '<div class="flt">';
+  categories.forEach(function(cat){
+    html += '<button class="flt-btn '+(forumFilter===cat?'active':'')+'" onclick="setForumFilter(\''+cat+'\')">'+cat+'</button>';
+  });
+  html += '</div>';
+  
+  html += '<div class="ml2"><div class="fm-grid">';
+  if(filtered.length === 0){
+    html += renderEmptyState('post');
+  } else {
+    filtered.forEach(function(p){
+      var author = users.find(function(u){return u.id===p.userId});
+      var fav = isFavorite('posts', p.id);
+      var tagsHtml = p.tags ? p.tags.map(function(t){return '<span class="tg" style="margin-right:4px">'+t+'</span>'}).join('') : '';
+      html += '<div class="fm-post" style="cursor:pointer"><div class="fm-h"><div class="fm-ava" onclick="event.stopPropagation();openUserProfile(\''+p.userId+'\')">'+(author?author.avatar:'?')+'</div><div class="fm-user" onclick="openPostDetail(\''+p.id+'\')"><div class="fm-name">'+(author?author.username:'匿名')+'</div><div class="fm-meta">'+p.createdAt+' · <span class="tg" style="padding:2px 8px;font-size:11px">'+p.category+'</span></div></div></div><div class="fm-title" onclick="openPostDetail(\''+p.id+'\')">'+p.title+'</div><div class="fm-content" onclick="openPostDetail(\''+p.id+'\')">'+p.content+'</div><div style="margin-bottom:12px" onclick="openPostDetail(\''+p.id+'\')">'+tagsHtml+'</div><div class="fm-actions" onclick="event.stopPropagation()"><button class="fm-action" onclick="likePost(\''+p.id+'\')">👍 '+p.likes+'</button><button class="fm-action">💬 '+p.replies+' 回复</button><button class="fm-action" onclick="toggleFavorite(\'posts\', \''+p.id+'\')">'+(fav?'❤️':'🤍')+'</button></div><div class="fm-reply"><div class="fm-reply-h">最新回复</div><div class="fm-reply-item">🦐 感谢分享！这个思路太棒了👍</div></div></div>'
+    });
+  }
+  html += '</div><div class="sb">';
+  html += '<div class="sc"><div class="st">📊 社区统计</div><div style="font-size:13px;color:#6B7280;line-height:2">成员：5,234<br>今日话题：23<br>Skills：128</div></div>';
+  html += '<div class="sc"><div class="st">🏆 热门板块</div><div class="ti"><span class="tg" style="font-size:11px">工具矩阵</span></div><div class="ti"><span class="tg b" style="font-size:11px">虾兵训练营</span></div><div class="ti"><span class="tg g" style="font-size:11px">龙宫宝库</span></div></div>';
+  html += '</div></div>';
+  return html;
+}
+function likePost(id){
+  var post = posts.find(function(p){return p.id===id});
+  if(post){
+    post.likes++;
+    renderPage();
+    showToast('点赞成功！');
+    // 发送通知给帖子作者
+    if(currentUser && post.userId !== currentUser.id){
+      addNotification('like', '点赞通知', currentUser.username + ' 赞了你的帖子《' + post.title + '》', 'openPostDetail(\''+post.id+'\')');
+    }
+  }
+}
+function setForumFilter(cat){forumFilter = cat;renderPage()}
+
+function renderPrompt(){
+  var html = '<div class="fh"><div class="ftt">💡 Prompt 库</div><button class="bt2 outline" onclick="showToast(\'Prompt 生成器开发中...\')">✨ AI 生成</button></div>';
+  prompts.forEach(function(pp){html += '<div class="pp-card"><div class="pp-header"><span class="pp-title">'+pp.title+'</span><button class="pp-copy" onclick="copyPrompt(this)">📋 复制</button></div><div class="pp-content">'+pp.content+'</div><div style="font-size:12px;color:#059669;margin-bottom:12px">✅ 输出示例</div><div class="pp-result">'+pp.result+'</div><div class="sk-tags">'+pp.tags.map(function(t){return '<span class="tg">'+t+'</span>'}).join('')+'</div></div>'});
+  return html;
+}
+function copyPrompt(btn){var c=btn.closest('.pp-card').querySelector('.pp-content').textContent;navigator.clipboard.writeText(c);showToast('已复制！')}
+
+function renderLearn(){
+  var html = '<div class="cr-challenge"><div class="cr-ch-t">🏆 本周挑战：制作「自动提醒喝水」工作流</div><div class="cr-ch-d">完成挑战可获得 50 积分和「工作流达人」徽章</div><button class="cr-ch-btn">开始挑战 →</button></div>';
+  html += '<div class="fh"><div class="ftt">📚 学院 - 学习路径</div></div>';
+  courses.forEach(function(c){html += '<div class="cr-path"><div class="cr-icon">'+c.icon+'</div><div class="cr-info"><div class="cr-title">'+c.title+'</div><div class="cr-desc">'+c.desc+'</div><div class="cr-progress"><div class="cr-bar"><div class="cr-fill" style="width:'+c.progress+'%"></div></div><div class="cr-pct">'+c.progress+'%</div></div></div><button class="cr-btn">继续学习</button></div>'});
+  return html;
+}
+
+function renderProfile(){
+  var u = currentUser || users[0];
+  var mySkills = userFavorites.skills.length;
+  var myPosts = posts.filter(function(p){return p.userId === u.id}).length;
+  var myFavPosts = userFavorites.posts.length;
+  var followingCount = userFollowing.length;
+  
+  var html = '<div class="pf-header"><div class="pf-ava">'+u.avatar+'</div><div class="pf-info"><div class="pf-name">'+u.username+'</div><div class="pf-bio">'+u.bio+'</div><div class="pf-stats"><div class="pf-stat"><div class="pf-stat-num">'+u.followers+'</div><div class="pf-stat-label">粉丝</div></div><div class="pf-stat"><div class="pf-stat-num">'+followingCount+'</div><div class="pf-stat-label">关注</div></div><div class="pf-stat"><div class="pf-stat-num">'+u.level+'</div><div class="pf-stat-label">等级</div></div></div></div></div>';
+  
+  html += '<div class="pf-grid"><div class="pf-card"><div style="font-weight:700;margin-bottom:8px">📦 我的收藏</div><div style="color:#6B7280;font-size:13px">'+mySkills+' 个 Skills, '+myFavPosts+' 个帖子</div></div><div class="pf-card"><div style="font-weight:700;margin-bottom:8px">💬 我的帖子</div><div style="color:#6B7280;font-size:13px">发布 '+myPosts+' 个话题</div></div><div class="pf-card"><div style="font-weight:700;margin-bottom:8px">💰 积分</div><div style="color:#6B7280;font-size:13px">156 积分</div></div></div>';
+  
+  // 显示收藏的 Skills
+  if(userFavorites.skills.length > 0){
+    html += '<div class="fh" style="margin-top:24px"><div class="ftt">❤️ 我收藏的 Skills</div></div>';
+    html += '<div class="sk-grid">';
+    userFavorites.skills.forEach(function(skillId){
+      var sk = skills.find(function(s){return s.id === skillId});
+      if(sk){
+        html += '<div class="sk-card" onclick="openSkillDetail(\''+sk.id+'\')" style="cursor:pointer"><div class="sk-header"><span class="sk-icon">'+sk.icon+'</span><span class="sk-title">'+sk.name+'</span><span class="sk-badge">Skill</span></div><div class="sk-desc">'+sk.desc+'</div><div class="sk-tags">'+sk.tags.map(function(t){return '<span class="tg">'+t+'</span>'}).join('')+'</div><div class="sk-footer" onclick="event.stopPropagation()"><span class="sk-stat">⭐ '+sk.rating+' | '+sk.uses+' 次</span><button class="sk-run" style="background:#fff;color:#DC2626;border:1px solid #DC2626;font-size:12px;padding:4px 10px" onclick="toggleFavorite(\'skills\', \''+sk.id+'\')">❤️</button></div></div>'
+      }
+    });
+    html += '</div>';
+  }
+  
+  return html;
+}
+
+function showAuthModal(){document.getElementById('auth-modal').style.display='flex'}
+function closeAuthModal(e){if(!e||e.target===document.getElementById('auth-modal'))document.getElementById('auth-modal').style.display='none'}
+function openPostModal(){document.getElementById('post-modal').style.display='flex'}
+function closePostModal(e){if(!e||e.target===document.getElementById('post-modal'))document.getElementById('post-modal').style.display='none'}
+
+// 帖子详情
+var currentPostId = null;
+
+function openPostDetail(id){
+  currentPostId = id;
+  var post = posts.find(function(p){return p.id===id});
+  if(!post) return;
+  
+  var author = users.find(function(u){return u.id===post.userId});
+  var html = '<div class="fm-h"><div class="fm-ava" style="width:56px;height:56px;font-size:22px">'+(author?author.avatar:'?')+'</div><div class="fm-user"><div class="fm-name" style="font-size:18px">'+(author?author.username:'匿名')+'</div><div class="fm-meta">'+post.createdAt+' · <span class="tg" style="padding:2px 8px;font-size:11px">'+post.category+'</span></div></div></div>';
+  html += '<div class="fm-title" style="font-size:22px;margin:16px 0">'+post.title+'</div>';
+  html += '<div class="fm-content" style="font-size:15px;line-height:1.8">'+post.content+'</div>';
+  html += '<div class="fm-actions" style="margin-top:16px;padding-top:16px;border-top:1px solid #E5E7EB"><button class="fm-action" onclick="likePostDetail()">👍 '+post.likes+'</button><button class="fm-action">💬 '+post.replies+' 回复</button></div>';
+  
+  // 回复列表
+  html += '<div style="margin-top:20px"><div style="font-weight:700;margin-bottom:12px">全部回复 ('+post.replies+')</div>';
+  if(post.repliesList && post.repliesList.length > 0){
+    post.repliesList.forEach(function(r){
+      var replyUser = users.find(function(u){return u.id===r.userId});
+      html += '<div class="fm-reply" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="fm-ava" style="width:28px;height:28px;font-size:12px">'+(replyUser?replyUser.avatar:'?')+'</div><span style="font-weight:600;font-size:13px">'+(replyUser?replyUser.username:'匿名')+'</span><span style="font-size:12px;color:#6B7280">'+r.createdAt+'</span></div><div style="font-size:14px">'+r.content+'</div></div>';
+    });
+  } else {
+    html += '<div style="color:#6B7280;font-size:14px;text-align:center;padding:20px">暂无回复，快来抢沙发吧~</div>';
+  }
+  html += '</div>';
+  
+  document.getElementById('post-detail-content').innerHTML = html;
+  document.getElementById('post-detail-modal').style.display = 'flex';
+}
+
+function closePostDetailModal(e){
+  if(!e || e.target === document.getElementById('post-detail-modal')){
+    document.getElementById('post-detail-modal').style.display = 'none';
+    currentPostId = null;
+  }
+}
+
+function likePostDetail(){
+  if(!currentPostId) return;
+  likePost(currentPostId);
+  openPostDetail(currentPostId);
+}
+
+function submitReply(){
+  if(!currentPostId) return;
+  if(!currentUser){
+    showToast('请先登录');
+    showAuthModal();
+    return;
+  }
+  var content = document.getElementById('reply-input').value;
+  if(!content.trim()){
+    showToast('请输入回复内容');
+    return;
+  }
+  var post = posts.find(function(p){return p.id===currentPostId});
+  if(post){
+    if(!post.repliesList) post.repliesList = [];
+    post.repliesList.push({
+      userId: currentUser.id,
+      content: content,
+      createdAt: '刚刚'
+    });
+    post.replies++;
+    localStorage.setItem('lobster_posts', JSON.stringify(posts));
+    openPostDetail(currentPostId);
+    document.getElementById('reply-input').value = '';
+    showToast('回复成功！');
+    // 发送通知给帖子作者
+    if(post.userId !== currentUser.id){
+      addNotification('reply', '回复通知', currentUser.username + ' 回复了你的帖子《' + post.title + '》', 'openPostDetail(\''+post.id+'\')');
+    }
+  }
+}
+
+// Skill 详情
+var currentSkillId = null;
+
+function openSkillDetail(id){
+  currentSkillId = id;
+  var skill = skills.find(function(s){return s.id===id});
+  if(!skill) return;
+  
+  var author = users.find(function(u){return u.id===skill.author});
+  var html = '<div style="text-align:center;margin-bottom:20px"><div style="font-size:64px;margin-bottom:12px">'+skill.icon+'</div><div style="font-size:24px;font-weight:800">'+skill.name+'</div><div class="sk-tags" style="justify-content:center;margin-top:12px">'+skill.tags.map(function(t){return '<span class="tg">'+t+'</span>'}).join('')+'</div></div>';
+  html += '<div style="background:#F9FAFB;border-radius:12px;padding:20px;margin-bottom:20px"><div style="font-weight:700;margin-bottom:8px">📝 描述</div><div style="font-size:14px;line-height:1.7;color:#4B5563">'+skill.desc+'</div></div>';
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px"><div style="text-align:center;padding:16px;background:#FFF7ED;border-radius:10px"><div style="font-size:20px;font-weight:800;color:#E8440A">'+skill.rating+'</div><div style="font-size:12px;color:#6B7280">评分</div></div><div style="text-align:center;padding:16px;background:#F0F9FF;border-radius:10px"><div style="font-size:20px;font-weight:800;color:#0284C7">'+skill.uses+'</div><div style="font-size:12px;color:#6B7280">使用次数</div></div><div style="text-align:center;padding:16px;background:#F0FDF4;border-radius:10px"><div style="font-size:20px;font-weight:800;color:#059669">'+skill.category+'</div><div style="font-size:12px;color:#6B7280">分类</div></div></div>';
+  html += '<div style="display:flex;align-items:center;gap:12px;padding:16px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:20px"><div class="fm-ava">'+(author?author.avatar:'?')+'</div><div><div style="font-weight:600">'+(author?author.username:'匿名')+'</div><div style="font-size:12px;color:#6B7280">创建者</div></div></div>';
+  html += '<button class="bt bp bb" onclick="installSkill(\''+skill.id+'\')">▶ 安装使用</button>';
+  
+  document.getElementById('skill-detail-content').innerHTML = html;
+  document.getElementById('skill-detail-modal').style.display = 'flex';
+}
+
+function closeSkillDetailModal(e){
+  if(!e || e.target === document.getElementById('skill-detail-modal')){
+    document.getElementById('skill-detail-modal').style.display = 'none';
+    currentSkillId = null;
+  }
+}
+
+function installSkill(id){
+  var skill = skills.find(function(s){return s.id===id});
+  if(skill){
+    showToast('正在安装 '+skill.name+'...');
+    setTimeout(function(){
+      showToast(skill.name+' 已安装到你的 QClaw！');
+      closeSkillDetailModal();
+    }, 1500);
+  }
+}
+
+// 收藏功能
+function toggleFavorite(type, id){
+  if(!currentUser){
+    showToast('请先登录');
+    showAuthModal();
+    return;
+  }
+  if(!userFavorites[type]) userFavorites[type] = [];
+  var index = userFavorites[type].indexOf(id);
+  if(index > -1){
+    userFavorites[type].splice(index, 1);
+    showToast('已取消收藏');
+  } else {
+    userFavorites[type].push(id);
+    showToast('收藏成功');
+  }
+  localStorage.setItem('lobster_favorites', JSON.stringify(userFavorites));
+  renderPage();
+}
+
+function isFavorite(type, id){
+  return userFavorites[type] && userFavorites[type].includes(id);
+}
+
+// 关注功能
+function toggleFollow(userId){
+  if(!currentUser){
+    showToast('请先登录');
+    showAuthModal();
+    return;
+  }
+  if(userId === currentUser.id){
+    showToast('不能关注自己');
+    return;
+  }
+  var index = userFollowing.indexOf(userId);
+  if(index > -1){
+    userFollowing.splice(index, 1);
+    showToast('已取消关注');
+  } else {
+    userFollowing.push(userId);
+    showToast('关注成功');
+  }
+  localStorage.setItem('lobster_following', JSON.stringify(userFollowing));
+  renderPage();
+}
+
+function isFollowing(userId){
+  return userFollowing.includes(userId);
+}
+
+// 用户主页
+var currentViewUserId = null;
+
+function openUserProfile(userId){
+  if(userId === currentUser?.id){
+    setPage('profile');
+    return;
+  }
+  currentViewUserId = userId;
+  var user = users.find(function(u){return u.id===userId});
+  if(!user) return;
+  
+  var isFollow = isFollowing(userId);
+  var userPosts = posts.filter(function(p){return p.userId===userId});
+  var userSkills = skills.filter(function(s){return s.author===userId});
+  
+  var html = '<div style="text-align:center;padding:20px 0"><div style="font-size:64px;margin-bottom:12px">'+user.avatar+'</div><div style="font-size:22px;font-weight:800">'+user.username+'</div><div style="color:#6B7280;margin-top:8px">'+user.bio+'</div><div style="display:flex;justify-content:center;gap:24px;margin-top:16px"><div style="text-align:center"><div style="font-size:20px;font-weight:800;color:#E8440A">'+user.followers+'</div><div style="font-size:12px;color:#6B7280">粉丝</div></div><div style="text-align:center"><div style="font-size:20px;font-weight:800;color:#E8440A">'+userPosts.length+'</div><div style="font-size:12px;color:#6B7280">帖子</div></div><div style="text-align:center"><div style="font-size:20px;font-weight:800;color:#E8440A">'+userSkills.length+'</div><div style="font-size:12px;color:#6B7280">Skills</div></div></div><button class="bt bp" style="margin-top:16px;width:120px" onclick="toggleFollow(\''+userId+'\');openUserProfile(\''+userId+'\')">'+(isFollow?'已关注':'+ 关注')+'</button></div>';
+  
+  if(userPosts.length > 0){
+    html += '<div style="margin-top:20px;border-top:1px solid #E5E7EB;padding-top:16px"><div style="font-weight:700;margin-bottom:12px">最新帖子</div>';
+    userPosts.slice(0,3).forEach(function(p){
+      html += '<div style="padding:12px;background:#F9FAFB;border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="closeUserProfileModal();openPostDetail(\''+p.id+'\')"><div style="font-weight:600">'+p.title+'</div><div style="font-size:13px;color:#6B7280;margin-top:4px">'+p.content.substring(0,50)+'...</div></div>';
+    });
+    html += '</div>';
+  }
+  
+  document.getElementById('user-profile-content').innerHTML = html;
+  document.getElementById('user-profile-modal').style.display = 'flex';
+}
+
+function closeUserProfileModal(e){
+  if(!e || e.target === document.getElementById('user-profile-modal')){
+    document.getElementById('user-profile-modal').style.display = 'none';
+    currentViewUserId = null;
+  }
+}
+
+// 通知功能
+function addNotification(type, title, content, link){
+  var noti = {
+    id: 'n' + Date.now(),
+    type: type,
+    title: title,
+    content: content,
+    link: link,
+    read: false,
+    createdAt: '刚刚'
+  };
+  notifications.unshift(noti);
+  localStorage.setItem('lobster_notifications', JSON.stringify(notifications));
+  updateNotiBadge();
+}
+
+function updateNotiBadge(){
+  var badge = document.getElementById('noti-badge');
+  if(badge){
+    var count = notifications.filter(function(n){return !n.read}).length;
+    badge.style.display = count > 0 ? 'block' : 'none';
+  }
+}
+
+function toggleNotiPanel(){
+  var panel = document.getElementById('noti-panel');
+  if(panel){
+    panel.classList.toggle('show');
+    if(panel.classList.contains('show')){
+      renderNotiList();
+    }
+  }
+}
+
+function renderNotiList(){
+  var list = document.getElementById('noti-list');
+  if(!list) return;
+  
+  if(notifications.length === 0){
+    list.innerHTML = '<div class="noti-empty"><div class="noti-empty-ico">📭</div><div>暂无通知</div></div>';
+    return;
+  }
+  
+  var html = '';
+  notifications.forEach(function(n){
+    html += '<div class="noti-item '+(n.read?'':'unread')+'" onclick="readNoti(\''+n.id+'\')">';
+    html += '<div class="noti-text">'+n.content+'</div>';
+    html += '<div class="noti-time">'+n.createdAt+'</div>';
+    html += '</div>';
+  });
+  list.innerHTML = html;
+}
+
+function readNoti(id){
+  var noti = notifications.find(function(n){return n.id===id});
+  if(noti){
+    noti.read = true;
+    localStorage.setItem('lobster_notifications', JSON.stringify(notifications));
+    updateNotiBadge();
+    renderNotiList();
+    // 安全处理通知跳转
+    if(noti.link){
+      var linkParts = noti.link.split('(');
+      if(linkParts.length > 1){
+        var funcName = linkParts[0].trim();
+        var param = linkParts[1].replace(/[')]+/g, '').replace(/'/g, '');
+        if(funcName === 'openPostDetail'){
+          openPostDetail(param);
+        } else if(funcName === 'openSkillDetail'){
+          openSkillDetail(param);
+        } else if(funcName === 'openUserProfile'){
+          openUserProfile(param);
+        }
+      }
+    }
+  }
+}
+
+function clearAllNoti(){
+  notifications.forEach(function(n){n.read = true});
+  localStorage.setItem('lobster_notifications', JSON.stringify(notifications));
+  updateNotiBadge();
+  renderNotiList();
+  showToast('全部已读');
+}
+
+function doLogin(){
+  var e=document.getElementById('login-email').value;
+  var p=document.getElementById('login-password').value;
+  var u=users.find(function(x){return x.email===e&&x.password===p});
+  if(u){
+    currentUser=u;
+    closeAuthModal();
+    showToast('登录成功！');
+    document.getElementById('btn-login').innerHTML=u.avatar+' '+u.username;
+    // 保存登录状态
+    localStorage.setItem('lobster_user', JSON.stringify(u));
+  }else{
+    showToast('账号或密码错误');
+  }
+}
+
+function doLogout(){
+  currentUser = null;
+  localStorage.removeItem('lobster_user');
+  document.getElementById('btn-login').innerHTML = '登录';
+  showToast('已退出登录');
+  renderPage();
+}
+
+function init(){
+  // 恢复登录状态
+  var savedUser = localStorage.getItem('lobster_user');
+  if(savedUser){
+    try {
+      currentUser = JSON.parse(savedUser);
+      document.getElementById('btn-login').innerHTML = currentUser.avatar + ' ' + currentUser.username;
+    } catch(e) {
+      console.log('恢复登录状态失败');
+    }
+  }
+  // 恢复帖子数据
+  var savedPosts = localStorage.getItem('lobster_posts');
+  if(savedPosts){
+    try {
+      var parsed = JSON.parse(savedPosts);
+      if(parsed && Array.isArray(parsed) && parsed.length > 0){
+        // 合并保存的帖子和默认帖子（避免重复）
+        var existingIds = posts.map(function(p){return p.id});
+        parsed.forEach(function(p){
+          if(!existingIds.includes(p.id)){
+            posts.unshift(p);
+          }
+        });
+      }
+    } catch(e) {
+      console.log('恢复帖子数据失败');
+    }
+  }
+  // 恢复通知数据
+  var savedNoti = localStorage.getItem('lobster_notifications');
+  if(savedNoti){
+    try {
+      notifications = JSON.parse(savedNoti);
+      updateNotiBadge();
+    } catch(e) {
+      console.log('恢复通知数据失败');
+    }
+  }
+  renderPage();
+}
+
+// 加载动画结束后初始化（由 window.onload 调用）
+function submitPost(){
+  if(!currentUser){
+    showToast('请先登录');
+    showAuthModal();
+    return;
+  }
+  var title = document.getElementById('post-title').value;
+  var content = document.getElementById('post-content').value;
+  if(!title.trim() || !content.trim()){
+    showToast('请填写标题和内容');
+    return;
+  }
+  var newPost = {
+    id:'p'+(posts.length+1),
+    userId: currentUser.id,
+    title: title,
+    content: content,
+    category: '技能中心',
+    likes: 0,
+    replies: 0,
+    createdAt: '刚刚'
+  };
+  posts.unshift(newPost);
+  closePostModal();
+  renderPage();
+  showToast('发布成功！');
+  localStorage.setItem('lobster_posts', JSON.stringify(posts));
+}
+function showToast(msg){var c=document.getElementById('toast-container');var t=document.createElement('div');t.className='to';t.textContent=msg;c.appendChild(t);setTimeout(function(){t.remove()},3000)}
+
+// 回到顶部
+function scrollToTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// 监听滚动显示/隐藏回到顶部按钮
+window.onscroll = function(){
+  var btn = document.getElementById('back-to-top');
+  if(btn){
+    if(window.scrollY > 300){
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  }
+};
+
+// 首页统计渲染
+function renderStatsBar(){
+  return '<div class="stats-bar"><div class="stats-item"><div class="stats-num">'+users.length+'</div><div class="stats-label">活跃用户</div></div><div class="stats-item"><div class="stats-num">'+skills.length+'</div><div class="stats-label">Skills</div></div><div class="stats-item"><div class="stats-num">'+posts.length+'</div><div class="stats-label">帖子</div></div><div class="stats-item"><div class="stats-num">1.2k</div><div class="stats-label">今日访问</div></div></div>';
+}
+
+// 移动端菜单
+function toggleMobileMenu(){
+  var nav = document.getElementById('nav-links');
+  nav.classList.toggle('show');
+}
+function closeMobileMenu(){
+  var nav = document.getElementById('nav-links');
+  nav.classList.remove('show');
+}
+function toggleMobileSearch(){
+  var search = document.getElementById('mobile-search');
+  search.style.display = search.style.display === 'none' ? 'block' : 'none';
+}
+
+// 登录按钮点击处理
+function handleLoginClick(){
+  if(currentUser){
+    // 已登录，显示用户菜单
+    var menu = document.getElementById('user-menu');
+    if(!menu){
+      menu = document.createElement('div');
+      menu.id = 'user-menu';
+      menu.style.cssText = 'position:absolute;top:60px;right:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:8px 0;min-width:150px;z-index:300';
+      menu.innerHTML = '<div style="padding:10px 16px;cursor:pointer:hover{background:#F3F4F6}" onclick="setPage(\'profile\');closeUserMenu()">👤 个人主页</div><div style="padding:10px 16px;cursor:pointer:hover{background:#F3F4F6}" onclick="showMyPosts();closeUserMenu()">📝 我的帖子</div><div style="padding:10px 16px;cursor:pointer:hover{background:#F3F4F6};border-top:1px solid #E5E7EB;color:#DC2626" onclick="doLogout();closeUserMenu()">🚪 退出登录</div>';
+      document.querySelector('.n').appendChild(menu);
+      
+      // 点击外部关闭
+      document.addEventListener('click', function(e){
+        if(!menu.contains(e.target) && e.target.id !== 'btn-login'){
+          closeUserMenu();
+        }
+      });
+    } else {
+      menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+    }
+  } else {
+    showAuthModal();
+  }
+}
+
+function closeUserMenu(){
+  var menu = document.getElementById('user-menu');
+  if(menu) menu.style.display = 'none';
+}
+
+function showMyPosts(){
+  setPage('forum');
+  forumFilter = '全部';
+  // 可以进一步筛选用户自己的帖子
+  showToast('显示我的帖子');
+  renderPage();
+}
+
+// 空状态处理
+function renderEmptyState(type){
+  return '<div class="empty"><div class="empty-ico">'+(type==='skill'?'⚡':'💬')+'</div><div class="empty-txt">暂无'+(type==='skill'?' Skills':'帖子')+'</div><button class="bt2" onclick="'+(type==='skill'?'showToast(\'Skill 市场接入中...\')':'openPostModal()')+'">'+(type==='skill'?'+ 创建 Skill':'+ 发布话题')+'</button></div>';
+}
+
+// 搜索功能
+function searchContent(query){
+  if(!query || !query.trim()){
+    showToast('请输入搜索内容');
+    return;
+  }
+  query = query.toLowerCase();
+  
+  // 搜索 Skills
+  var skillResults = skills.filter(function(s){
+    return s.name.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query);
+  });
+  
+  // 搜索帖子
+  var postResults = posts.filter(function(p){
+    return p.title.toLowerCase().includes(query) || p.content.toLowerCase().includes(query);
+  });
+  
+  // 搜索 Prompt
+  var promptResults = prompts.filter(function(p){
+    return p.title.toLowerCase().includes(query) || p.content.toLowerCase().includes(query);
+  });
+  
+  if(skillResults.length === 0 && postResults.length === 0 && promptResults.length === 0){
+    showToast('未找到相关内容');
+  } else {
+    showToast('找到 ' + skillResults.length + ' 个 Skill, ' + postResults.length + ' 个帖子, ' + promptResults.length + ' 个 Prompt');
+    // 显示搜索结果弹窗
+    showSearchResults(query, skillResults, postResults, promptResults);
+  }
+}
+
+// 搜索结果弹窗
+function showSearchResults(query, skills, posts, prompts){
+  var html = '<div class="mh" style="font-size:18px">搜索结果：' + query + '</div>';
+  
+  if(skills.length > 0){
+    html += '<div style="margin-bottom:20px"><div style="font-weight:700;margin-bottom:12px">⚡ Skills ('+skills.length+')</div>';
+    skills.slice(0,3).forEach(function(s){
+      html += '<div style="padding:12px;background:#F9FAFB;border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="openSkillDetail(\''+s.id+'\');closeSearchModal()"><div style="font-weight:600">'+s.name+'</div><div style="font-size:13px;color:#6B7280">'+s.desc.substring(0,60)+'...</div></div>';
+    });
+    html += '</div>';
+  }
+  
+  if(posts.length > 0){
+    html += '<div style="margin-bottom:20px"><div style="font-weight:700;margin-bottom:12px">💬 帖子 ('+posts.length+')</div>';
+    posts.slice(0,3).forEach(function(p){
+      html += '<div style="padding:12px;background:#F9FAFB;border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="openPostDetail(\''+p.id+'\');closeSearchModal()"><div style="font-weight:600">'+p.title+'</div><div style="font-size:13px;color:#6B7280">'+p.content.substring(0,60)+'...</div></div>';
+    });
+    html += '</div>';
+  }
+  
+  if(prompts.length > 0){
+    html += '<div><div style="font-weight:700;margin-bottom:12px">💡 Prompt ('+prompts.length+')</div>';
+    prompts.slice(0,3).forEach(function(p){
+      html += '<div style="padding:12px;background:#F9FAFB;border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="setPage(\'prompt\');closeSearchModal()"><div style="font-weight:600">'+p.title+'</div></div>';
+    });
+    html += '</div>';
+  }
+  
+  // 创建或显示搜索结果弹窗
+  var modal = document.getElementById('search-result-modal');
+  if(!modal){
+    modal = document.createElement('div');
+    modal.id = 'search-result-modal';
+    modal.className = 'mo';
+    modal.style.display = 'flex';
+    modal.onclick = function(e){if(e.target===modal)modal.style.display='none'};
+    modal.innerHTML = '<div class="m" style="max-width:600px;max-height:80vh;overflow-y:auto" onclick="event.stopPropagation()"><button class="mc" onclick="document.getElementById(\'search-result-modal\').style.display=\'none\'">✕</button><div id="search-result-content"></div></div>';
+    document.body.appendChild(modal);
+  }
+  document.getElementById('search-result-content').innerHTML = html;
+  modal.style.display = 'flex';
+}
+
+function closeSearchModal(){
+  var modal = document.getElementById('search-result-modal');
+  if(modal) modal.style.display = 'none';
+}
+</script>
+</body>
+</html>
+
+<script>
+// 加载动画控制
+window.onload = function(){
+  setTimeout(function(){
+    // 隐藏加载动画
+    document.getElementById('loader').classList.add('hide');
+    // 显示主内容
+    var main = document.getElementById('main-content');
+    main.style.opacity = '1';
+    main.classList.add('page-enter');
+    // 初始化页面
+    init();
+  }, 800);
+};
+</script>
